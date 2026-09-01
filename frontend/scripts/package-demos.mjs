@@ -8,6 +8,7 @@ const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const demos = [
   { name: 'NÚCLEO', source: '../Projects/Gimnasio/frontend', path: 'nucleo' },
   { name: 'Casa Jarilla', source: '../Projects/Turismo/frontend', path: 'casa-jarilla' },
+  { name: 'Cabañas del Sur', source: '../Projects/ComplejoCabanas/frontend', path: 'cabanas-del-sur' },
   { name: 'Miga', source: '../Projects/Gastronomia/frontend', path: 'miga' },
   { name: 'Lúmina', source: '../Projects/Estetica/frontend', path: 'lumina' },
   { name: 'Andina Reformas', source: '../Projects/Reformas/frontend', path: 'andina-reformas' },

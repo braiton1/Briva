@@ -36,3 +36,7 @@ Los tickets de GitHub comienzan con el producto: `[Briva Landing]`, `[NÚCLEO La
 Los tickets técnicos de Management también conservan el identificador `BRI-000` para coincidir con los documentos locales.
 
 El [board de GitHub](https://github.com/users/braiton1/projects/1/views/1) muestra el estado oficial. Los documentos locales conservan el detalle y la evidencia.
+
+## Briva Web v1.1
+
+Los tickets `BRI-WEB-101` a `BRI-WEB-108` documentan por separado cada cambio y su QA. Mientras GitHub no conceda permiso de escritura a la integración, `TABLERO.md` funciona como respaldo del estado.

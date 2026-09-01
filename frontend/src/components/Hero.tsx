@@ -11,14 +11,14 @@ function Hero() {
           </p>
           <div className="hero__actions">
             <a className="hero__button" href="#proyectos">Ver proyectos</a>
-            <a className="hero__portfolio-link" href="#contacto">Contanos tu idea</a>
+            <a className="hero__portfolio-link" href="#planes">Ver oferta de lanzamiento</a>
           </div>
         </div>
         <ul className="hero__proof">
           <li>5 demos para recorrer</li>
           <li>Adaptado a celulares</li>
           <li>WhatsApp integrado</li>
-          <li>Desde $80.000</li>
+          <li>Primeros 5 proyectos: $80.000</li>
         </ul>
       </div>
     </section>

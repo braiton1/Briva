@@ -1,2 +1,6 @@
 .DS_Store
 Notas/
+node_modules/
+dist/
+*.local
+**/supabase/.temp/

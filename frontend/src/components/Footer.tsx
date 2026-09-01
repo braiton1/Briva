@@ -17,6 +17,8 @@ function Footer() {
           <a href="#proceso">Cómo trabajamos</a>
           <a href="#contacto">Contacto</a>
           <a href="mailto:contacto@briva.com.ar">contacto@briva.com.ar</a>
+          <a href="#/condiciones-del-servicio">Condiciones del servicio</a>
+          <a href="#/politica-de-privacidad">Política de privacidad</a>
         </nav>
       </div>
 

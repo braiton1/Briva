@@ -44,7 +44,7 @@ function Benefits() {
       </div>
 
       <p className="benefits__scope">
-        La propuesta escrita define secciones, contenido y alcance. El dominio y el mantenimiento se contratan por separado.
+        La propuesta escrita define secciones, contenido y alcance. El dominio se abona por separado y el mantenimiento es opcional.
       </p>
     </section>
   )

@@ -219,6 +219,11 @@ function Contact() {
                             : 'Solicitar presupuesto'}
                 </button>
 
+                <p className="contact__privacy">
+                    Al enviar este formulario aceptás que utilicemos tus datos para responder tu consulta.{' '}
+                    <a href="#/politica-de-privacidad">Conocé nuestra política de privacidad.</a>
+                </p>
+
                 {isSubmitted && (
                     <div className="contact__success-actions">
                         <p className="contact__success" role="status">

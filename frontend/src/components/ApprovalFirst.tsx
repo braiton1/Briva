@@ -12,7 +12,7 @@ const approvalSteps = [
   {
     number: '03',
     title: 'Pagás al aprobar',
-    description: 'Cuando la versión acordada está lista, realizás el pago y activamos tus canales de contacto reales.',
+    description: 'Cuando la versión acordada está aprobada, realizás el pago y preparamos la publicación definitiva.',
   },
   {
     number: '04',
@@ -38,7 +38,7 @@ function ApprovalFirst() {
             que puedas revisarla antes de pagar.
           </p>
           <strong>
-            El precio y el alcance se acuerdan por escrito. Briva confirma qué proyectos puede aceptar.
+            La primera versión se entrega entre 7 y 10 días hábiles desde que recibimos todo el material necesario.
           </strong>
         </div>
       </div>
@@ -62,7 +62,7 @@ function ApprovalFirst() {
       </div>
 
       <small className="approval-first__note">
-        Beneficio disponible para los primeros cinco proyectos seleccionados de Página Web Esencial. La
+        Beneficio disponible para los primeros cinco proyectos seleccionados de Página web inicial. La
         demo privada no incluye dominio definitivo ni canales de contacto activos.
       </small>
     </section>

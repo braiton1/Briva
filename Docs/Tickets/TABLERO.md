@@ -15,6 +15,19 @@ Estado oficial: [Briva Gestión — V1](https://github.com/users/braiton1/projec
 - `BRI-006` — Crear base aislada y reiniciable para pruebas.
 - `BRI-007` — Automatizar pruebas críticas de autenticación y permisos.
 
+## QA — Briva Web v1.1
+
+- `BRI-WEB-101` — Planes: tres tarjetas a dos propuestas.
+- `BRI-WEB-102` — Explicar el alcance de seis secciones.
+- `BRI-WEB-103` — Clasificar las cinco demos.
+- `BRI-WEB-104` — Alinear plazo, correcciones, pago y mantenimiento.
+- `BRI-WEB-105` — Preguntas frecuentes comerciales.
+- `BRI-WEB-106` — Condiciones y privacidad.
+- `BRI-WEB-107` — Regresión completa v1.1.
+- `BRI-WEB-108` — Historial visual v1.0 a v1.1.
+
+Sincronización con GitHub pendiente: la integración disponible devolvió `403 Resource not accessible by integration` al intentar crear los issues el 20 de agosto de 2026. Los tickets locales conservan todo el contenido y los criterios de aceptación.
+
 ## Backlog posterior a V1
 
 - `BRI-101` — Recordatorios por WhatsApp.

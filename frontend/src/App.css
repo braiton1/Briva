@@ -948,6 +948,20 @@ section {
   border-radius: 10px;
 }
 
+.contact__privacy {
+  margin: -2px 0 0;
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.contact__privacy a {
+  color: #ffffff;
+  font-weight: 750;
+}
+
 .contact__form input[aria-invalid="true"],
 .contact__form textarea[aria-invalid="true"] {
   color: #7f1d1d;
@@ -1159,6 +1173,9 @@ section {
 
 .footer__nav {
   display: flex;
+  max-width: 620px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 28px;
 }
 
@@ -1468,6 +1485,8 @@ section {
   }
 
   .footer__nav {
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 16px;
   }
 

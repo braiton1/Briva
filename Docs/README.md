@@ -12,6 +12,7 @@ Para retomar rápidamente el proyecto, comenzar por `ESTADO-ACTUAL.md`.
 - `UX/`: decisiones sobre experiencia de usuario y diseño.
 - `Pruebas/`: estrategia, casos y resultados de validación.
 - `Tecnico/`: arquitectura, entornos y base de datos.
+- `Versiones-Briva/`: capturas y alcance de cada versión comercial de la web.
 
 ## Procedimientos técnicos
 
@@ -24,6 +25,8 @@ Para retomar rápidamente el proyecto, comenzar por `ESTADO-ACTUAL.md`.
 - `Comercial/POLITICA-LANDING-PROMOCIONAL.md`: alcance, precios y reglas internas.
 - `Comercial/PROPUESTA-LANDING-PROMOCIONAL.md`: base para presentar al cliente.
 - `Comercial/RELEVAMIENTO-INICIAL.md`: preguntas, materiales y registro correcto del dominio.
+- `Comercial/OFERTA-PAGINA-WEB-V1.1.md`: alcance comercial consolidado de la oferta actual.
+- `Pruebas/QA-BRIVA-WEB-V1.1.md`: validación detallada previa a publicar v1.1.
 
 ## Fuente de verdad
 
