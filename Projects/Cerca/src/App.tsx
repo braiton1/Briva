@@ -41,12 +41,15 @@ type ContactRecord = {
   professionalName: string
   clientName: string
   clientEmail: string
+  timing: ContactTiming
   requestedDate: string
   createdAt: string
   followUpAt: string
   status: ContactStatus
   reviewed: boolean
 }
+
+type ContactTiming = 'today' | 'this_week' | 'no_date' | 'specific_date'
 
 type ReviewRecord = {
   id: string
@@ -215,7 +218,7 @@ function App() {
   const [authState, setAuthState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [authMessage, setAuthMessage] = useState('')
   const [consultationSent, setConsultationSent] = useState(false)
-  const [contactDraft, setContactDraft] = useState({ location: '', date: '', message: '' })
+  const [contactDraft, setContactDraft] = useState({ name: '', email: '', location: '', timing: 'this_week' as ContactTiming, date: '', message: '' })
   const [contacts, setContacts] = useState<ContactRecord[]>(() => JSON.parse(localStorage.getItem('cerca-contacts') ?? '[]'))
   const [reviews, setReviews] = useState<ReviewRecord[]>(() => JSON.parse(localStorage.getItem('cerca-reviews') ?? '[]'))
   const [activeContactId, setActiveContactId] = useState<string | null>(null)
@@ -311,7 +314,7 @@ function App() {
     return lastName ? `${firstName} ${lastName.charAt(0)}.` : firstName
   }
 
-  function updateContact(field: keyof typeof contactDraft, value: string) {
+  function updateContact<K extends keyof typeof contactDraft>(field: K, value: (typeof contactDraft)[K]) {
     setContactDraft((current) => ({ ...current, [field]: value }))
   }
 
@@ -346,38 +349,67 @@ function App() {
     setAuthMessage('Te enviamos un enlace seguro. Abrilo desde tu correo para ingresar; no necesitás contraseña.')
   }
 
+  function timingLabel(timing: ContactTiming, date: string) {
+    if (timing === 'today') return 'Hoy'
+    if (timing === 'this_week') return 'Esta semana'
+    if (timing === 'no_date') return 'Sin fecha definida'
+    return date ? new Date(`${date}T12:00:00`).toLocaleDateString('es-AR') : 'Fecha a coordinar'
+  }
+
+  function followUpDate(timing: ContactTiming, date: string) {
+    const result = timing === 'specific_date' && date ? new Date(`${date}T12:00:00`) : new Date()
+    result.setDate(result.getDate() + (timing === 'today' ? 2 : timing === 'this_week' ? 7 : timing === 'no_date' ? 14 : 2))
+    return result
+  }
+
   function startWhatsAppContact(event: React.FormEvent<HTMLFormElement>, person: Professional) {
     event.preventDefault()
-    if (!session || !clientProfile) {
-      setAuthState('idle')
-      setAuthMessage('Ingresá una sola vez para registrar el contacto y poder recibir el seguimiento.')
-      setShowRegistration(true)
-      return
-    }
+    const clientName = contactDraft.name.trim()
+    const clientEmail = contactDraft.email.trim().toLowerCase()
+    if (contactDraft.timing === 'specific_date' && !contactDraft.date) return
+    const timing = timingLabel(contactDraft.timing, contactDraft.date)
     const message = [
       `Hola ${publicName(person.name)}, te encontré en Cerca.`,
+      `Mi nombre es ${clientName}.`,
       `Necesito: ${contactDraft.message}`,
       `Zona: ${contactDraft.location}`,
-      `Fecha aproximada: ${contactDraft.date}`,
+      `Cuándo: ${timing}`,
     ].join('\n')
 
-    const requestedDate = new Date(`${contactDraft.date}T12:00:00`)
-    requestedDate.setDate(requestedDate.getDate() + 2)
+    const followUpAt = followUpDate(contactDraft.timing, contactDraft.date)
     const record: ContactRecord = {
       id: crypto.randomUUID(),
       professionalId: person.id,
       professionalName: publicName(person.name),
-      clientName: `${clientProfile.firstName} ${clientProfile.lastName}`,
-      clientEmail: session.user.email ?? '',
+      clientName,
+      clientEmail,
+      timing: contactDraft.timing,
       requestedDate: contactDraft.date,
       createdAt: new Date().toISOString(),
-      followUpAt: requestedDate.toISOString(),
+      followUpAt: followUpAt.toISOString(),
       status: 'contacted',
       reviewed: false,
     }
     setContacts((current) => [record, ...current])
     setActiveContactId(record.id)
     setConsultationSent(true)
+
+    if (supabase) {
+      void supabase.rpc('register_contact_lead', {
+        p_client_name: clientName,
+        p_client_email: clientEmail,
+        p_professional_ref: person.id,
+        p_professional_name: person.name,
+        p_service_name: person.service,
+        p_approximate_location: contactDraft.location.trim(),
+        p_timing: contactDraft.timing,
+        p_requested_date: contactDraft.timing === 'specific_date' ? contactDraft.date : null,
+        p_description: contactDraft.message.trim(),
+        p_follow_up_at: followUpAt.toISOString(),
+      }).then(({ error }) => {
+        if (error) console.error('No se pudo registrar el contacto en Supabase', error.message)
+      })
+    }
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 
@@ -388,6 +420,12 @@ function App() {
 
   function submitReview(event: React.FormEvent<HTMLFormElement>, person: Professional) {
     event.preventDefault()
+    if (!session || !clientProfile) {
+      setAuthState('idle')
+      setAuthMessage('Verificá tu correo para publicar una opinión vinculada a este contacto.')
+      setShowRegistration(true)
+      return
+    }
     if (!activeContactId) return
     const contact = contacts.find((item) => item.id === activeContactId)
     if (!contact || contact.status !== 'completed' || contact.reviewed) return
@@ -511,18 +549,30 @@ function App() {
             <aside className="consultation-card">
               <span className="eyebrow">Consulta directa</span>
               <h2>Hablá ahora por WhatsApp</h2>
-              <p>Cerca usará el nombre y el correo de tu cuenta para registrar el contacto y enviarte el seguimiento. No volveremos a pedirlos en cada consulta.</p>
+              <p>No necesitás crear una cuenta para consultar. Registramos estos datos para comprobar que el contacto existió y cuidar la confianza de las opiniones.</p>
               <form onSubmit={(event) => startWhatsAppContact(event, person)}>
-                <div className="account-data-note"><strong>{clientProfile ? `${clientProfile.firstName} ${clientProfile.lastName}` : 'Datos de tu cuenta'}</strong><span>{session?.user.email ? `${session.user.email} · ` : ''}Tu número se comparte directamente desde WhatsApp.</span></div>
+                <label>Tu nombre<input name="name" value={contactDraft.name} onChange={(event) => updateContact('name', event.target.value)} placeholder="Ej.: María" minLength={2} required /></label>
+                <label>Tu correo electrónico<input name="email" type="email" value={contactDraft.email} onChange={(event) => updateContact('email', event.target.value)} placeholder="nombre@correo.com" required /><small>Lo usaremos para preguntarte si el trabajo se realizó y habilitar tu opinión. No se lo mostraremos al profesional.</small></label>
                 <label>Zona o dirección aproximada<input name="location" value={contactDraft.location} onChange={(event) => updateContact('location', event.target.value)} placeholder="Ej.: Ciudad, San Rafael" required /></label>
-                <label>Fecha preferida<input name="date" type="date" min={new Date().toISOString().split('T')[0]} value={contactDraft.date} onChange={(event) => updateContact('date', event.target.value)} required /></label>
+                <fieldset className="timing-fieldset">
+                  <legend>¿Cuándo lo necesitás?</legend>
+                  <div className="timing-options">
+                    {([['today', 'Hoy'], ['this_week', 'Esta semana'], ['no_date', 'Sin fecha'], ['specific_date', 'Elegir fecha']] as const).map(([value, label]) => (
+                      <label key={value} className={contactDraft.timing === value ? 'is-selected' : ''}>
+                        <input type="radio" name="timing" value={value} checked={contactDraft.timing === value} onChange={() => updateContact('timing', value)} />
+                        <span>{label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                {contactDraft.timing === 'specific_date' && <label>Elegí una fecha<input name="date" type="date" min={new Date().toISOString().split('T')[0]} value={contactDraft.date} onChange={(event) => updateContact('date', event.target.value)} required /></label>}
                 <label>Descripción del trabajo<textarea name="message" rows={5} value={contactDraft.message} onChange={(event) => updateContact('message', event.target.value)} placeholder="Contanos qué necesitás resolver" minLength={20} required /></label>
-                <label className="contact-consent"><input type="checkbox" required /><span>Entiendo que Cerca registrará este contacto y podrá enviarme un correo para saber si el trabajo se realizó y habilitar una opinión.</span></label>
+                <label className="contact-consent"><input type="checkbox" required /><span>Acepto que Cerca registre esta consulta y me envíe un correo de seguimiento. Contactar no confirma que el trabajo se haya realizado.</span></label>
                 <button className="primary-button" type="submit">Continuar por WhatsApp</button>
                 {consultationSent && activeContact && (
                   <div className="contact-tracking" role="status">
                     <p className="consultation-success"><strong>Contacto registrado.</strong> Ya podés coordinar directamente con {publicName(person.name)}.</p>
-                    <p>El seguimiento se enviaría el <strong>{new Date(activeContact.followUpAt).toLocaleDateString('es-AR')}</strong>, dos días después de la fecha elegida.</p>
+                    <p>El seguimiento está previsto para el <strong>{new Date(activeContact.followUpAt).toLocaleDateString('es-AR')}</strong>. Recién entonces podrá confirmarse el trabajo y habilitar una opinión.</p>
                     <button type="button" className="simulate-followup" onClick={() => setFollowUpOpen(true)}>Simular correo de seguimiento</button>
                   </div>
                 )}

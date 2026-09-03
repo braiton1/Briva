@@ -584,7 +584,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      register_contact_lead: {
+        Args: {
+          p_client_email: string
+          p_client_name: string
+          p_description: string
+          p_follow_up_at: string
+          p_approximate_location: string
+          p_professional_name: string
+          p_professional_ref: number
+          p_requested_date?: string | null
+          p_service_name: string
+          p_timing: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       contact_status:

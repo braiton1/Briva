@@ -1,6 +1,6 @@
 # Estado de Cerca
 
-Última actualización: 1 de septiembre de 2026.
+Última actualización: 2 de septiembre de 2026.
 
 ## Dirección del producto
 
@@ -12,14 +12,17 @@ La reputación se construirá con contactos registrados y opiniones de clientes 
 
 - Portada, búsqueda por zona o dirección y resultados demostrativos.
 - Perfil profesional detallado.
-- Flujo demostrativo de contacto, seguimiento y reseña.
+- Contacto directo sin registro previo, con nombre, correo, ubicación y momento solicitado.
+- Registro real de consultas en Supabase antes de continuar la coordinación por WhatsApp.
+- Opciones de tiempo: hoy, esta semana, sin fecha o fecha específica.
+- Función de seguimiento por correo preparada, con respuesta segura y prevención de envíos duplicados.
 - Base de datos inicial aplicada en Supabase.
 - Políticas RLS para restringir el acceso a los datos.
 - Buckets separados para contenido público y documentos privados.
 - Cliente de Supabase tipado y configuración local protegida.
 - Acceso del cliente por correo sin contraseña.
-- Nombre y correo solicitados una sola vez y reutilizados en las consultas.
-- El formulario de consulta sólo solicita ubicación aproximada, fecha y descripción.
+- La consulta no exige iniciar sesión. La verificación del correo se reserva para publicar opiniones.
+- El correo del cliente no se comparte con el profesional.
 
 ## Datos y privacidad
 
@@ -43,11 +46,11 @@ Decisión para la próxima sesión:
 
 ## Próximos pasos
 
-1. Configurar el remitente y la plantilla de autenticación.
-2. Probar alta, cierre de sesión y reingreso del cliente.
-3. Migrar los profesionales demostrativos a Supabase.
-4. Reemplazar los contactos de `localStorage` por contactos reales.
-5. Migrar seguimientos y reseñas.
+1. Crear y verificar el remitente transaccional para los seguimientos.
+2. Cargar los secretos, desplegar la función y programar su ejecución diaria.
+3. Probar el correo completo y vincular la opinión verificada con la consulta.
+4. Migrar los profesionales demostrativos a Supabase.
+5. Reemplazar el estado auxiliar de `localStorage` por lecturas reales.
 6. Construir posteriormente el registro profesional y el panel administrativo.
 
 ## Panel administrativo pendiente
